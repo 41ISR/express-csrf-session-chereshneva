@@ -4,15 +4,22 @@ export const useAuthStore = create((set, get) => ({
     user: undefined,
     checkAuth: async () => {
         try {
-            const res = await fetch("https://shiny-broccoli-7r4gg65p9gr2xxr6-3000.app.github.dev/auth/me", {
-                credentials: "include"
-            })
+            const res = await fetch("https://musical-enigma-69465q7xjwrr2r49v-3000.app.github.dev/auth/me", {
+                credentials: "include",
+                 headers: {
+                    "Content-Type": "application/json"
+                }
+            
+                
+        
+        })
 
             if (!res.ok) throw new Error(res.error)
 
-            if (!res.body) return
+            const data = await res.json()
+            if (!data) return
 
-            set((state) => ({ ...state, user: res.body }))
+            set((state) => ({ ...state, user: data }))
         } catch (error) {
             console.error(error)
         }
