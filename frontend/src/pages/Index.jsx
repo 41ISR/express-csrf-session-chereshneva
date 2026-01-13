@@ -51,7 +51,7 @@ const Index = () => {
                     "Content-Type": "application/json"
                 },
                 credentials: "include",
-                body: JSON.stringify({ clicks: clickRef.current })
+                body: JSON.stringify({ clicks: useAppStore.getState().currentClicks })
             })
 
             if (!res.ok) throw new Error(res.statusText)
@@ -69,7 +69,7 @@ const Index = () => {
             <div className="header">
                 <h1>🎮 Кликер Игра</h1>
                 <div className="user-info">
-                    <span><strong>Имя пользователя</strong></span>
+                    <span><strong>{user.user.email}</strong></span>
                 
                     <button className="logout-btn" onClick={handleLogout}>Выйти</button>
                     
