@@ -7,7 +7,7 @@ const Logout = () => {
     const navigate = useNavigate()
     useEffect(() => {
         const logUserOut = async () => {
-            await fetch("https://shiny-broccoli-7r4gg65p9gr2xxr6-3000.app.github.dev/auth/logout", {
+            await fetch("https://musical-enigma-69465q7xjwrr2r49v-3000.app.github.dev/auth/logout", {
                 credentials: "include"
             })
             clearUser()

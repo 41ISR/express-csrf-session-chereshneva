@@ -1,7 +1,9 @@
-import { useNavigate } from "react-router-dom"
+import { useState } from "react"
+import { Link, useNavigate } from "react-router-dom"
 
 const SignIn = () => {
     const navigate = useNavigate()
+    const [error, setError] =useState(undefined)
     const handleSubmit = async (e) => {
         e.preventDefault()
 
@@ -11,7 +13,7 @@ const SignIn = () => {
         }
 
         try {
-            const res = await fetch("https://shiny-broccoli-7r4gg65p9gr2xxr6-3000.app.github.dev/auth/signin", {
+            const res = await fetch("https://musical-enigma-69465q7xjwrr2r49v-3000.app.github.dev/auth/signin", {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json"
@@ -19,14 +21,15 @@ const SignIn = () => {
                 body: JSON.stringify(user),
                 credentials: "include"
             })
-
-            if (!res.ok) throw new Error(res.statusText)
+            const data = await res.json()
+            if (!res.ok) throw new Error(data)
 
             console.log(res)
             navigate("/")
 
         } catch (error) {
             console.error(error)
+            setError(error.message)
         }
     }
 
@@ -42,10 +45,12 @@ const SignIn = () => {
                     <form onSubmit={handleSubmit}>
                         <input name="email" type="text" placeholder="Имя пользователя" required />
                         <input name="password" type="password" placeholder="Пароль" required />
+                        {error && <p className="form-error">{error}</p>}
                         <button type="submit">Войти</button>
                     </form>
                 </div>
             </div>
+            <Link to = {"/signup"}>Регистрация</Link>
         </div>
     )
 }
