@@ -363,3 +363,9 @@ h1 {
   font-size: 0.9em;
   line-height: 1.6;
 }
+
+.form-error{
+  color: #d31717;
+  font-size: 0.9em;
+  line-height: 1.6;
+}
